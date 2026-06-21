@@ -1,0 +1,28 @@
+{
+  "name": "threejs-vite-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "capture": "node scripts/capture-game.mjs",
+    "capture:compile": "node scripts/capture-game.mjs --compile"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@types/socket.io-client": "^1.4.36",
+    "@types/three": "^0.184.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  },
+  "description": "**A fully playable browser game — clone it, run it, and extend it with your AI agent.**",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
