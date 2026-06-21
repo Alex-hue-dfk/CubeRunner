@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --ink: #f7f8fb;
+  --ink-soft: #b8bdc7;
+  --panel: rgba(8, 10, 18, 0.62);
+  --panel-border: rgba(255, 255, 255, 0.2);
+  --accent: #65c4ff;
+  --accent-press: #419fd8;
+  --focus: #f6f8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 10%, #2b313e 0%, #0f1218 50%, #06070b 100%);
+}
+
+#game-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#scene-host,
+#scene-host canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#hud {
+  inset: 1.25rem auto auto 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+}
+
+#hud p {
+  margin: 0;
+  min-width: 5.5rem;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #111421;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.38);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(135deg, rgba(10, 15, 28, 0.5), rgba(9, 12, 18, 0.78));
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.panel p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: min(32rem, 85vw);
+  font-size: clamp(0.9rem, 2.7vw, 1.05rem);
+}
+
+.panel button {
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.7rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  color: #05121d;
+  background: var(--accent);
+  box-shadow: 0 8px 35px rgba(99, 189, 242, 0.35);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.panel button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 40px rgba(99, 189, 242, 0.44);
+}
+
+.panel button:active {
+  transform: translateY(0);
+  background: var(--accent-press);
+}
+
+.panel button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #hud {
+    top: 0.55rem;
+  }
+
+  .panel {
+    padding: 1.4rem;
+  }
+}
